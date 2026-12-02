@@ -12,6 +12,7 @@ const config: Config = {
       fontFamily: {
         sans: [
           '"Plus Jakarta Sans"',
+          '"Heebo"',
           'system-ui',
           '-apple-system',
           'BlinkMacSystemFont',
@@ -25,6 +26,15 @@ const config: Config = {
           'Cambria',
           '"Times New Roman"',
           'serif',
+        ],
+        mono: [
+          '"JetBrains Mono"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
         ],
       },
       colors: {

@@ -1,69 +1,56 @@
 "use client";
 
 import * as React from "react";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, HelpCircle } from "lucide-react";
+import { PublicLanguage, publicTranslations } from "@/lib/publicI18n";
 
-export function FaqSection() {
+interface FaqSectionProps {
+  lang: PublicLanguage;
+}
+
+export function FaqSection({ lang }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = React.useState<number | null>(0);
-
-  const faqs = [
-    {
-      q: "How long does a typical project take?",
-      a: "Most custom websites and web applications are completed in 2 to 4 weeks. We work in weekly milestones, providing working staging links so you can test real pages as they are built.",
-    },
-    {
-      q: "Do you use WordPress or ready-made themes?",
-      a: "No. Everything is custom-coded using modern standards: Next.js, React, TypeScript, and Tailwind CSS. This ensures your site is fast, secure, and built specifically for your requirements without bloated plugins.",
-    },
-    {
-      q: "Will our website work properly on mobile phones?",
-      a: "Yes. Every interface is built mobile-first and tested across smartphones, tablets, and desktop displays.",
-    },
-    {
-      q: "Can you connect the site to our existing database or phone system?",
-      a: "Yes. We frequently integrate custom Supabase and Postgres databases, SignalWire cloud telephony, and automated document generation into unified web dashboards.",
-    },
-    {
-      q: "How does maintenance and ongoing support work?",
-      a: "You communicate directly with the developer who built your project. We offer ongoing maintenance, minor feature updates, and technical support as your business evolves.",
-    },
-  ];
+  const t = publicTranslations[lang].faq;
+  const isRtl = lang === "he";
 
   const toggle = (i: number) => {
     setOpenIndex(openIndex === i ? null : i);
   };
 
   return (
-    <section className="py-20 border-b border-black/[0.06] dark:border-white/[0.08]">
+    <section id="faq" className="py-24 sm:py-32 bg-[#FAF8F5] dark:bg-[#0A0D16] text-[#121316] dark:text-[#F3F3F5] transition-colors border-t border-black/[0.08] dark:border-white/[0.08]">
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start text-left">
+        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start ${isRtl ? "text-right" : "text-left"}`}>
           
           {/* Left Column */}
-          <div className="lg:col-span-4 space-y-2">
-            <div className="text-xs font-mono tracking-widest uppercase text-slate-400 dark:text-slate-500">
-              Questions
+          <div className="lg:col-span-5 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/5 dark:bg-white/10 text-xs font-mono uppercase tracking-widest text-slate-600 dark:text-cyan-300">
+              <HelpCircle className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400" />
+              <span>{t.eyebrow}</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#121316] dark:text-[#F3F3F5]">
-              Common questions.
+
+            <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-slate-950 dark:text-white leading-tight">
+              {t.title}
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 font-normal">
-              Practical details on timelines, technology, and working together.
+
+            <p className="text-base text-slate-600 dark:text-slate-400 font-normal leading-relaxed">
+              {t.subtitle}
             </p>
           </div>
 
-          {/* Right Column: Compact Accordion */}
-          <div className="lg:col-span-8 divide-y divide-black/[0.06] dark:divide-white/[0.08]">
-            {faqs.map((faq, idx) => {
+          {/* Right Column: Clean Hairline Accordion (Fantom style) */}
+          <div className="lg:col-span-7 divide-y divide-black/[0.08] dark:divide-white/[0.1] rounded-3xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#111625] p-6 sm:p-8 shadow-sm">
+            {t.items.map((faq, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={faq.q} className="py-4 first:pt-0 last:pb-0">
+                <div key={faq.q} className="py-5 first:pt-0 last:pb-0">
                   <button
                     type="button"
                     onClick={() => toggle(idx)}
-                    className="w-full text-left flex items-center justify-between gap-4 cursor-pointer hover:text-[#1D4ED8] transition-colors"
+                    className="w-full text-left flex items-center justify-between gap-4 cursor-pointer hover:text-blue-600 dark:hover:text-cyan-400 transition-colors"
                   >
-                    <span className="text-sm sm:text-base font-medium text-[#121316] dark:text-[#F3F3F5]">
+                    <span className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-sans">
                       {faq.q}
                     </span>
                     <span className="text-slate-400 shrink-0">
@@ -72,7 +59,11 @@ export function FaqSection() {
                   </button>
 
                   {isOpen && (
-                    <div className="pt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal leading-relaxed pr-6 animate-in fade-in duration-150">
+                    <div
+                      className={`pt-3 text-sm text-slate-600 dark:text-slate-400 font-normal leading-relaxed animate-in fade-in duration-150 ${
+                        isRtl ? "pl-6" : "pr-6"
+                      }`}
+                    >
                       {faq.a}
                     </div>
                   )}

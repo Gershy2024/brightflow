@@ -1,57 +1,69 @@
 "use client";
 
 import * as React from "react";
+import { PublicLanguage, publicTranslations } from "@/lib/publicI18n";
+import { Sparkles, UserCheck, Eye, Key } from "lucide-react";
 
-export function AboutSection() {
+interface AboutSectionProps {
+  lang: PublicLanguage;
+}
+
+export function AboutSection({ lang }: AboutSectionProps) {
+  const t = publicTranslations[lang].about;
+  const isRtl = lang === "he";
+
+  const pillarIcons = [
+    <UserCheck key="0" className="h-5 w-5 text-blue-600 dark:text-cyan-400" />,
+    <Eye key="1" className="h-5 w-5 text-blue-600 dark:text-cyan-400" />,
+    <Key key="2" className="h-5 w-5 text-blue-600 dark:text-cyan-400" />,
+  ];
+
   return (
-    <section id="about" className="py-24 border-b border-black/[0.06] dark:border-white/[0.08]">
-      <div className="max-w-6xl mx-auto px-6 sm:px-8">
+    <section id="about" className="py-24 sm:py-32 bg-[#FAF8F5] dark:bg-[#080B14] text-[#121316] dark:text-[#F3F3F5] transition-colors border-t border-black/[0.08] dark:border-white/[0.08]">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 space-y-16">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start text-left">
+        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start ${isRtl ? "text-right" : "text-left"}`}>
           
           {/* Eyebrow / Left Column */}
-          <div className="lg:col-span-4 space-y-3">
-            <div className="text-xs font-mono tracking-widest uppercase text-slate-400 dark:text-slate-500">
-              About BrightFlow
+          <div className="lg:col-span-5 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/5 dark:bg-white/10 text-xs font-mono uppercase tracking-widest text-slate-600 dark:text-cyan-300">
+              <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-cyan-400" />
+              <span>{t.eyebrow}</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#121316] dark:text-[#F3F3F5] leading-snug">
-              Websites built around how your organization actually runs.
+
+            <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-slate-950 dark:text-white leading-tight">
+              {t.headline}
             </h2>
           </div>
 
-          {/* Right Column: Personal & Honest Story */}
-          <div className="lg:col-span-8 space-y-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
-            <p>
-              Hi, I’m Gershy. I run BrightFlow — an independent digital studio focused on custom web design and full-stack development.
-            </p>
-
-            <p>
-              I build custom websites, private donor portals, and operational platforms for organizations that need software tailored to their exact workflow. When you work with me, you communicate directly with the person architecting, designing, and coding your system.
-            </p>
-
-            <p>
-              That means clear communication, weekly staging previews where you can test working pages, and a dependable partner on hand after launch.
-            </p>
-
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-black/[0.06] dark:border-white/[0.08] text-xs text-slate-600 dark:text-slate-400">
-              <div>
-                <span className="font-mono text-slate-400 block uppercase text-[10px]">Direct Contact</span>
-                <span className="text-sm font-semibold text-slate-900 dark:text-white mt-1 block">Speak Directly</span>
-                <span className="text-slate-500 mt-0.5 block">Zero middle layers or account managers</span>
-              </div>
-              <div>
-                <span className="font-mono text-slate-400 block uppercase text-[10px]">Weekly Previews</span>
-                <span className="text-sm font-semibold text-slate-900 dark:text-white mt-1 block">Test Working Pages</span>
-                <span className="text-slate-500 mt-0.5 block">Review progress in private staging links</span>
-              </div>
-              <div>
-                <span className="font-mono text-slate-400 block uppercase text-[10px]">Full Ownership</span>
-                <span className="text-sm font-semibold text-slate-900 dark:text-white mt-1 block">100% Yours</span>
-                <span className="text-slate-500 mt-0.5 block">Complete code and database ownership</span>
-              </div>
-            </div>
+          {/* Right Column: Personal & Honest Studio Story */}
+          <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
+            <p>{t.p1}</p>
+            <p>{t.p2}</p>
           </div>
 
+        </div>
+
+        {/* 3 Pillars Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+          {t.pillars.map((pillar, idx) => (
+            <div
+              key={pillar.title}
+              className={`p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#111625] border border-black/[0.08] dark:border-white/[0.1] shadow-sm space-y-3 ${
+                isRtl ? "text-right" : "text-left"
+              }`}
+            >
+              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-cyan-950/40 border border-blue-600/20 dark:border-cyan-400/20 flex items-center justify-center">
+                {pillarIcons[idx]}
+              </div>
+              <h3 className="text-lg font-bold text-slate-950 dark:text-white">
+                {pillar.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
+                {pillar.desc}
+              </p>
+            </div>
+          ))}
         </div>
 
       </div>
