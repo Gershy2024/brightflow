@@ -147,26 +147,6 @@ export const publicTranslations: Record<PublicLanguage, PublicTranslations> = {
       practicalResult: "The Result",
       technologies: "Technology",
       projects: {
-        amudei: {
-          id: "amudei",
-          badge: "Philanthropy & Portal",
-          client: "Amudei HaOlam (עמודי העולם)",
-          tagline: "VIP donor portal and dynamic covenant certificate generator for a Torah institution.",
-          problem: "Certificates were made by hand in design apps, taking hours per donor. Donors had no dedicated portal to view their active pledges.",
-          built: [
-            "Dynamic illuminated covenant generator with authentic engraved gold seals",
-            "Private VIP donor portal showing pledge statuses and automated receipts",
-            "Curated scholar directory matched with donor dedications",
-            "Bilingual interface with complete Hebrew RTL typography",
-          ],
-          outcome: "Certificate preparation dropped from hours to seconds, and donors received a private portal that increased recurring pledge retention.",
-          stack: ["Next.js", "Postgres", "Tailwind CSS", "PDF Engine", "Hebrew RTL"],
-          metrics: [
-            { label: "Certificate", value: "Instant PDF" },
-            { label: "Status", value: "Active" },
-          ],
-          accentColor: "#D4A348",
-        },
         mb: {
           id: "mb",
           badge: "Property Operations",
@@ -385,26 +365,6 @@ export const publicTranslations: Record<PublicLanguage, PublicTranslations> = {
       practicalResult: "התוצאה בשטח",
       technologies: "טכנולוגיה",
       projects: {
-        amudei: {
-          id: "amudei",
-          badge: "פורטל תורמים ויוקרה",
-          client: "עמודי העולם",
-          tagline: "פורטל תורמי VIP ומחולל שטרי שותפות מהודרים עבור מוסד תורני בינלאומי.",
-          problem: "תעודות שותפות הופקו באופן ידני בתוכנות גרפיות, עבודה שארכה שעות לכל תורם. לתורמים לא היה אזור אישי לצפייה בהתחייבויות.",
-          built: [
-            "מחולל שטרי שותפות והסכמי יששכר וזבולון עם הטבעות זהב וחתימות",
-            "אזור תורם VIP אישי ומאובטח המציג התחייבויות, קבלות וקצב לימוד",
-            "אינדקס לומדי כולל המשויכים לתורמים ייעודיים",
-            "ממשק עברי מהודר עם טיפוגרפיית RTL מוקפדת",
-          ],
-          outcome: "זמן הפקת השטר קוצר משעות לשניות ספורות, והתורמים קיבלו פורטל אישי שהגדיל את שימור התרומות.",
-          stack: ["Next.js", "Postgres", "Tailwind CSS", "PDF Engine", "Hebrew RTL"],
-          metrics: [
-            { label: "הפקת שטר", value: "PDF מיידי" },
-            { label: "סטטוס", value: "פעיל" },
-          ],
-          accentColor: "#D4A348",
-        },
         mb: {
           id: "mb",
           badge: "ניהול נדל״ן",

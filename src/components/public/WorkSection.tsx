@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
-import { ArrowUpRight, Check, X, Download } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import { PublicLanguage, publicTranslations, CaseStudyData } from "@/lib/publicI18n";
 
 interface WorkSectionProps {
@@ -39,7 +38,6 @@ export function WorkSection({ lang }: WorkSectionProps) {
     triggerRef.current?.focus();
   };
 
-  const amudei = t.projects.amudei;
   const mb = t.projects.mb;
   const telephony = t.projects.telephony;
 
@@ -64,169 +62,7 @@ export function WorkSection({ lang }: WorkSectionProps) {
         </div>
 
         {/* ============================================================== */}
-        {/* 1. PROMINENT FLAGSHIP SHOWCASE: Amudei HaOlam (Large Scale)    */}
-        {/* ============================================================== */}
-        {amudei && (
-          <div className="space-y-6">
-            
-            {/* Framing Card with softened borders and depth */}
-            <div className="rounded-3xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#111625] shadow-xl overflow-hidden">
-              
-              {/* Application Top Bar with Simple Labels */}
-              <div className="px-6 py-4 bg-[#F5F2EB] dark:bg-slate-950/60 border-b border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-3 h-3 rounded-full bg-red-400/80" />
-                  <span className="w-3 h-3 rounded-full bg-amber-400/80" />
-                  <span className="w-3 h-3 rounded-full bg-emerald-400/80" />
-                  <span className="ml-3 text-slate-700 dark:text-slate-300 font-semibold hidden sm:inline">
-                    amudei-haolam.com/portal
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>{isRtl ? "פעיל" : "Active"}</span>
-                </div>
-              </div>
-
-              {/* Large-Scale Interface Preview: Shtar Parchment + VIP Donor Ledger */}
-              <div className="p-6 sm:p-12 space-y-8 select-none" dir="rtl">
-                
-                {/* Header in App */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-900/15 dark:border-white/10 pb-6 text-right">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#C99B48] flex items-center justify-center text-slate-950 font-serif font-bold text-xl shadow-md">
-                      ע
-                    </div>
-                    <div>
-                      <h3 className="font-serif font-bold text-xl sm:text-2xl text-amber-950 dark:text-amber-200">
-                        עמודי העולם — Amudei HaOlam
-                      </h3>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 font-normal block mt-0.5">
-                        פורטל תורמי VIP • מחולל שטרי שותפות יששכר וזבולון
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className="px-3.5 py-1.5 rounded-lg bg-amber-500/10 text-amber-900 dark:text-amber-300 text-xs font-mono font-bold border border-amber-500/20">
-                      שטר מס׳ SKV-5787
-                    </span>
-                    <span className="px-3.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold border border-emerald-500/20">
-                      אישור דיגיטלי
-                    </span>
-                  </div>
-                </div>
-
-                {/* Two Large Splits */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch text-right">
-                  
-                  {/* Split A: Authentic Shtar Rabbinic Partnership Certificate Preview */}
-                  <div className="lg:col-span-7 rounded-2xl bg-[#FFFDF9] dark:bg-[#161B29] p-7 sm:p-9 border border-[#C99B48]/35 shadow-sm flex flex-col justify-between space-y-6">
-                    <div className="flex items-center justify-between border-b border-[#C99B48]/20 pb-4">
-                      <span className="text-sm font-serif font-bold text-[#8C6514] dark:text-[#D4A348]">
-                        שטר שותפות יששכר וזבולון • נוסח מהודר כדת וכהלכה
-                      </span>
-                      <span className="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-bold">
-                        מאושר וחתום
-                      </span>
-                    </div>
-
-                    <div className="space-y-4 py-2">
-                      <h4 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-relaxed">
-                        הסכם שותפות קבע בהחזקת תלמיד חכם
-                      </h4>
-                      <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-normal leading-relaxed">
-                        הרינו מאשרים כי נחתם הסכם יששכר וזבולון כדת וכהלכה, והתורם נוטל על עצמו החזקת אברך בכולל עיון, וזכות לימוד התורה עומדת לו ולזרעו.
-                      </p>
-                    </div>
-
-                    {/* Engraved Seal & Verification Bar */}
-                    <div className="pt-4 border-t border-[#C99B48]/25 flex items-center justify-between text-xs text-slate-500">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 relative shrink-0">
-                          <Image
-                            src="/projects/amudei/engraved-gold-seal.svg"
-                            alt="Seal"
-                            width={32}
-                            height={32}
-                            className="object-contain"
-                          />
-                        </div>
-                        <span className="text-xs font-serif font-semibold text-amber-950 dark:text-amber-200">
-                          חתימת הנהלת הכולל מאושרת
-                        </span>
-                      </div>
-
-                      <span className="text-xs font-mono text-slate-400">
-                        PDF 1-Click
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Split B: VIP Donor Portal Account Ledger */}
-                  <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#161B29] p-6 sm:p-8 border border-black/[0.08] dark:border-white/10 shadow-sm flex flex-col justify-between space-y-6">
-                    <div className="space-y-4">
-                      <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block">
-                        פרטי השותפות במערכת
-                      </span>
-
-                      <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-slate-900 border border-black/[0.06] dark:border-white/5 space-y-1.5">
-                        <span className="text-xs text-slate-500 block">מסכת נלמדת בכולל</span>
-                        <span className="text-sm font-bold text-slate-900 dark:text-white">בבא בתרא • כולל עיון מעמיק</span>
-                      </div>
-
-                      <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-slate-900 border border-black/[0.06] dark:border-white/5 space-y-1.5">
-                        <span className="text-xs text-slate-500 block">מחזור תרומה חודשי</span>
-                        <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">$360.00 / חודש — אוטומטי</span>
-                      </div>
-                    </div>
-
-                    <div className="pt-2">
-                      <div className="w-full py-3 px-4 rounded-xl bg-[#FAF8F5] dark:bg-slate-900 border border-amber-900/20 text-[#8C6514] dark:text-[#D4A348] text-xs font-medium flex items-center justify-between">
-                        <span className="flex items-center gap-2">
-                          <Download className="h-4 w-4" />
-                          <span>הורדת שטר חתום (PDF)</span>
-                        </span>
-                        <span className="text-xs font-mono text-slate-400">Instant PDF</span>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-
-              </div>
-            </div>
-
-            {/* Showcase Caption & Trigger */}
-            <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 ${isRtl ? "text-right" : "text-left"}`}>
-              <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400 font-semibold block">
-                  {t.flagshipLabel}
-                </span>
-                <h3 className="text-2xl font-bold font-sans text-slate-950 dark:text-white mt-1">
-                  {amudei.client}
-                </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 font-normal max-w-2xl mt-1 leading-relaxed">
-                  {amudei.tagline}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={(e) => openProjectModal(amudei, e)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold hover:bg-blue-700 dark:hover:bg-cyan-400 transition-colors cursor-pointer self-start sm:self-auto shadow-md"
-              >
-                <span>{t.viewDetails}</span>
-                <ArrowUpRight className={`h-4 w-4 ${isRtl ? "rotate-[-90deg]" : ""}`} />
-              </button>
-            </div>
-
-          </div>
-        )}
-
-        {/* ============================================================== */}
-        {/* 2. COMPLEMENTARY PRESENTATIONS: MB Management & Telephony      */}
+        {/* FEATURED PROJECTS: MB Management & Telephony                   */}
         {/* ============================================================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 pt-4">
           
